@@ -1,0 +1,44 @@
+.manga-card {
+    background: var(--bg-secondary);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition-normal);
+    border: 1px solid var(--border-light);
+}
+
+.manga-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--accent-tertiary);
+}
+
+.manga-card-image {
+    width: 100%;
+    aspect-ratio: 2/3;
+    object-fit: cover;
+    background: var(--bg-tertiary);
+    display: block;
+}
+
+.manga-card-content {
+    padding: 1rem;
+}
+
+.manga-card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.manga-card-chapter {
+    font-size: 0.8rem;
+    color: var(--accent-primary);
+    font-weight: 500;
+    margin: 0;
+}

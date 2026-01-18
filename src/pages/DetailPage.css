@@ -1,0 +1,101 @@
+.manga-detail {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    padding: 2rem 0;
+}
+
+.manga-detail-cover {
+    position: sticky;
+    top: 100px;
+}
+
+.manga-detail-cover img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+}
+
+.manga-detail-info {
+    padding-top: 1rem;
+}
+
+.manga-detail-title {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-primary);
+}
+
+.manga-detail-author {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+}
+
+.manga-detail-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.manga-genres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.genre-tag {
+    padding: 0.4rem 1rem;
+    background: var(--bg-tertiary);
+    color: var(--text-secondary);
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.genre-tag:hover {
+    background: var(--accent-light);
+    color: var(--accent-primary);
+}
+
+.manga-description {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 1024px) {
+    .manga-detail {
+        grid-template-columns: 200px 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .manga-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .manga-detail-cover {
+        position: static;
+        max-width: 250px;
+        margin: 0 auto;
+    }
+
+    .manga-detail-title {
+        font-size: 1.75rem;
+        text-align: center;
+    }
+
+    .manga-detail-author {
+        text-align: center;
+    }
+
+    .manga-detail-meta {
+        justify-content: center;
+    }
+}

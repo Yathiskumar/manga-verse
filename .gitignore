@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads (keep structure but ignore files)
+backend/uploads/covers/*
+backend/uploads/pages/*
+!backend/uploads/covers/.gitkeep
+!backend/uploads/pages/.gitkeep
