@@ -21,7 +21,7 @@ const PORT = process.env.PORT || 5000
 
 // Middleware
 app.use(cors({
-    origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+    origin: process.env.FRONTEND_URL || '*',
     credentials: true
 }))
 app.use(express.json())
@@ -41,28 +41,27 @@ app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', message: 'Manga Verse API is running' })
 })
 
-// Serve frontend in production
-if (process.env.NODE_ENV === 'production') {
-    app.use(express.static(path.join(__dirname, '../dist')))
-
-    app.get('*', (req, res) => {
-        res.sendFile(path.join(__dirname, '../dist/index.html'))
+// Root endpoint
+app.get('/', (req, res) => {
+    res.json({
+        message: 'Manga Verse API',
+        endpoints: ['/api/manga', '/api/auth', '/api/chapters', '/api/upload']
     })
-}
+})
 
 // Connect to MongoDB and start server
 mongoose.connect(process.env.MONGODB_URI)
     .then(() => {
         console.log('✅ Connected to MongoDB')
         app.listen(PORT, () => {
-            console.log(`🚀 Server running on http://localhost:${PORT}`)
+            console.log(`🚀 Server running on port ${PORT}`)
         })
     })
     .catch((err) => {
         console.error('❌ MongoDB connection error:', err.message)
         console.log('⚠️  Starting server without database...')
         app.listen(PORT, () => {
-            console.log(`🚀 Server running on http://localhost:${PORT} (No DB)`)
+            console.log(`🚀 Server running on port ${PORT} (No DB)`)
         })
     })
 
